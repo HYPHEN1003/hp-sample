@@ -1,0 +1,419 @@
+<!--
+aesthetic_dna: Editorial Brutalism, High-Contrast Typography, Asymmetrical Modernism
+ui_paradigm: Single-page flowing narrative with extreme scale variations and tailored grid systems.
+palette: Background #FAFAF8 (Warm Paper), Text #0B0B0B (Deep Ink), Accent #FF6B4A (Electric Coral)
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDIO NOISE. | Bold Digital Artifacts</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Bricolage Grotesque for aggressive, tight headings; Inter for clean, light body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAFAF8',
+                        ink: '#0b0b0b',
+                        coral: '#FF6B4A',
+                    },
+                    fontFamily: {
+                        display: ['"Bricolage Grotesque"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    spacing: {
+                        'vw-10': '10vw',
+                        'vw-20': '20vw',
+                    },
+                    fontSize: {
+                        'hero': 'clamp(4rem, 12vw, 15rem)',
+                        'subhero': 'clamp(2rem, 5vw, 6rem)',
+                    },
+                    transitionTimingFunction: {
+                        'expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Document Utilities */
+        ::selection {
+            background-color: #FF6B4A;
+            color: #FAFAF8;
+        }
+
+        body {
+            background-color: #FAFAF8;
+            color: #0b0b0b;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Image Reveal & Hover logic */
+        .img-wrap {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .work-card:hover .img-scale {
+            transform: scale(1.05);
+        }
+        
+        .work-card:hover .work-overlay {
+            opacity: 1;
+        }
+
+        .work-card:hover .work-text-slide {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Text Utilities */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px #0b0b0b;
+        }
+
+        /* Marquee Animation for Manifesto */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAF8; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0b0b0b; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B4A; 
+        }
+
+        /* Nav link hover underline */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: #FF6B4A;
+            transform-origin: bottom right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-coral selection:text-paper">
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-6 md:px-12 md:py-8 flex justify-between items-center mix-blend-difference text-paper pointer-events-none">
+        <div class="font-display font-extrabold text-xl tracking-tight pointer-events-auto cursor-pointer hover:text-coral transition-colors duration-300">
+            NOISE.
+        </div>
+        <nav class="hidden md:flex gap-12 font-body text-sm font-medium tracking-wide uppercase pointer-events-auto">
+            <a href="#work" class="nav-link relative pb-1 hover:text-coral transition-colors duration-300">Selected Work</a>
+            <a href="#philosophy" class="nav-link relative pb-1 hover:text-coral transition-colors duration-300">Philosophy</a>
+            <a href="#services" class="nav-link relative pb-1 hover:text-coral transition-colors duration-300">Services</a>
+            <a href="#contact" class="nav-link relative pb-1 hover:text-coral transition-colors duration-300">Contact</a>
+        </nav>
+        <button class="md:hidden pointer-events-auto text-paper hover:text-coral transition-colors">
+            <i class="ph ph-list text-2xl"></i>
+        </button>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative min-h-screen flex flex-col justify-between px-6 py-24 md:px-12 md:py-8 pt-32 md:pt-48">
+            <div class="flex-grow flex flex-col justify-center">
+                <h1 class="font-display font-extrabold text-hero leading-[0.85] tracking-tighter uppercase text-ink flex flex-col">
+                    <span class="block">Break</span>
+                    <span class="block ml-[5vw]">The</span>
+                    <span class="block text-coral">Noise.</span>
+                </h1>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 mt-12">
+                <div class="max-w-sm">
+                    <p class="font-body font-light text-lg leading-relaxed text-ink/80">
+                        We are a strategic design studio building uncompromising digital artifacts for visionary brands. We rely on severe tension and relentless execution.
+                    </p>
+                </div>
+                <a href="#work" class="group flex items-center gap-4 text-ink hover:text-coral transition-colors duration-300 cursor-pointer">
+                    <span class="font-display font-extrabold uppercase tracking-widest text-sm">Explore our world</span>
+                    <span class="flex items-center justify-center w-12 h-12 rounded-full border border-ink/20 group-hover:border-coral group-hover:bg-coral group-hover:text-paper transition-all duration-300">
+                        <i class="ph ph-arrow-down-right text-xl"></i>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SELECTED WORK (ASYMMETRIC GRID) -->
+        <section id="work" class="py-32 px-6 md:px-12 bg-paper">
+            <div class="mb-24 flex justify-between items-end">
+                <h2 class="font-display font-extrabold text-[4rem] md:text-[6rem] leading-none tracking-tighter text-ink uppercase">
+                    Selected<br>Work
+                </h2>
+                <p class="font-body font-light text-sm tracking-widest uppercase text-ink/50 mb-4 hidden md:block">
+                    [ 2021 — 2024 ]
+                </p>
+            </div>
+
+            <!-- Grid Container -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-y-24 md:gap-x-12 md:gap-y-32">
+                
+                <!-- Project 1 (Large Left) -->
+                <article class="work-card group cursor-pointer md:col-span-8 flex flex-col">
+                    <div class="img-wrap relative w-full h-[60vh] md:h-[80vh] overflow-hidden bg-ink/5">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80" alt="Abstract fluid architecture rendering showing smooth white curves" class="img-scale w-full h-full object-cover transition-transform duration-[1.5s] ease-expo">
+                        <!-- Hover Overlay -->
+                        <div class="work-overlay absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500 ease-out z-10"></div>
+                        <div class="absolute inset-0 z-20 flex flex-col justify-between p-8 md:p-12 text-paper overflow-hidden">
+                            <span class="font-body font-medium text-sm tracking-widest uppercase opacity-0 translate-y-4 work-text-slide transition-all duration-500 delay-100 mix-blend-difference">Digital Platform</span>
+                            <div class="opacity-0 translate-y-8 work-text-slide transition-all duration-500 delay-200">
+                                <h3 class="font-display font-extrabold text-4xl md:text-6xl tracking-tighter text-coral group-hover:text-coral mix-blend-normal">Aura Systems</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-start md:hidden">
+                         <h3 class="font-display font-extrabold text-2xl tracking-tighter text-ink">Aura Systems</h3>
+                         <span class="font-body text-xs tracking-widest text-ink/50 uppercase">Digital Platform</span>
+                    </div>
+                </article>
+
+                <!-- Project 2 (Small Right Offset) -->
+                <article class="work-card group cursor-pointer md:col-span-4 md:mt-48 flex flex-col">
+                    <div class="img-wrap relative w-full h-[50vh] overflow-hidden bg-ink/5">
+                        <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=800&q=80" alt="Bold typography poster on a distressed urban wall" class="img-scale w-full h-full object-cover transition-transform duration-[1.5s] ease-expo">
+                        <div class="work-overlay absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500 ease-out z-10"></div>
+                        <div class="absolute inset-0 z-20 flex flex-col justify-between p-8 text-paper overflow-hidden">
+                            <span class="font-body font-medium text-sm tracking-widest uppercase opacity-0 translate-y-4 work-text-slide transition-all duration-500 delay-100 mix-blend-difference">Brand Identity</span>
+                            <div class="opacity-0 translate-y-8 work-text-slide transition-all duration-500 delay-200">
+                                <h3 class="font-display font-extrabold text-3xl md:text-5xl tracking-tighter text-coral mix-blend-normal">Kinetix</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-start md:hidden">
+                         <h3 class="font-display font-extrabold text-2xl tracking-tighter text-ink">Kinetix</h3>
+                         <span class="font-body text-xs tracking-widest text-ink/50 uppercase">Brand Identity</span>
+                    </div>
+                </article>
+
+                <!-- Project 3 (Full Width Horizontal) -->
+                <article class="work-card group cursor-pointer md:col-span-12 flex flex-col">
+                    <div class="img-wrap relative w-full h-[60vh] overflow-hidden bg-ink/5">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80" alt="Minimalist corporate office interior with glass walls and sharp shadows" class="img-scale w-full h-full object-cover transition-transform duration-[1.5s] ease-expo">
+                        <div class="work-overlay absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500 ease-out z-10"></div>
+                        <div class="absolute inset-0 z-20 flex flex-col justify-between p-8 md:p-12 text-paper overflow-hidden">
+                            <span class="font-body font-medium text-sm tracking-widest uppercase opacity-0 translate-y-4 work-text-slide transition-all duration-500 delay-100 mix-blend-difference">Spatial Design</span>
+                            <div class="opacity-0 translate-y-8 work-text-slide transition-all duration-500 delay-200">
+                                <h3 class="font-display font-extrabold text-4xl md:text-6xl tracking-tighter text-coral mix-blend-normal">Datum HQ</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-start md:hidden">
+                         <h3 class="font-display font-extrabold text-2xl tracking-tighter text-ink">Datum HQ</h3>
+                         <span class="font-body text-xs tracking-widest text-ink/50 uppercase">Spatial Design</span>
+                    </div>
+                </article>
+
+                <!-- Project 4 (Half Left) -->
+                <article class="work-card group cursor-pointer md:col-span-6 flex flex-col">
+                    <div class="img-wrap relative w-full h-[70vh] overflow-hidden bg-ink/5">
+                        <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=80" alt="3D rendered metallic sphere floating in void" class="img-scale w-full h-full object-cover transition-transform duration-[1.5s] ease-expo">
+                        <div class="work-overlay absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500 ease-out z-10"></div>
+                        <div class="absolute inset-0 z-20 flex flex-col justify-between p-8 md:p-12 text-paper overflow-hidden">
+                            <span class="font-body font-medium text-sm tracking-widest uppercase opacity-0 translate-y-4 work-text-slide transition-all duration-500 delay-100 mix-blend-difference">Motion Graphics</span>
+                            <div class="opacity-0 translate-y-8 work-text-slide transition-all duration-500 delay-200">
+                                <h3 class="font-display font-extrabold text-4xl md:text-6xl tracking-tighter text-coral mix-blend-normal">Void Engine</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-start md:hidden">
+                         <h3 class="font-display font-extrabold text-2xl tracking-tighter text-ink">Void Engine</h3>
+                         <span class="font-body text-xs tracking-widest text-ink/50 uppercase">Motion Graphics</span>
+                    </div>
+                </article>
+
+                 <!-- Project 5 (Half Right, Push Down) -->
+                <article class="work-card group cursor-pointer md:col-span-5 md:col-start-8 md:mt-32 flex flex-col">
+                    <div class="img-wrap relative w-full h-[60vh] overflow-hidden bg-ink/5">
+                        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1200&q=80" alt="Abstract painting detail showing heavy texture and dark tones" class="img-scale w-full h-full object-cover transition-transform duration-[1.5s] ease-expo">
+                        <div class="work-overlay absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500 ease-out z-10"></div>
+                        <div class="absolute inset-0 z-20 flex flex-col justify-between p-8 md:p-12 text-paper overflow-hidden">
+                            <span class="font-body font-medium text-sm tracking-widest uppercase opacity-0 translate-y-4 work-text-slide transition-all duration-500 delay-100 mix-blend-difference">Editorial Strategy</span>
+                            <div class="opacity-0 translate-y-8 work-text-slide transition-all duration-500 delay-200">
+                                <h3 class="font-display font-extrabold text-4xl md:text-6xl tracking-tighter text-coral mix-blend-normal">Savant Mag</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-start md:hidden">
+                         <h3 class="font-display font-extrabold text-2xl tracking-tighter text-ink">Savant Mag</h3>
+                         <span class="font-body text-xs tracking-widest text-ink/50 uppercase">Editorial Strategy</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PHILOSOPHY / MANIFESTO -->
+        <section id="philosophy" class="relative py-48 md:py-64 overflow-hidden bg-paper flex items-center border-y border-ink/10">
+            <!-- Background Marquee for texture -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none overflow-hidden whitespace-nowrap">
+                <div class="animate-marquee inline-block font-display font-extrabold text-[20vw] uppercase leading-none tracking-tighter">
+                    NO COMPROMISE &nbsp; // &nbsp; NO COMPROMISE &nbsp; // &nbsp; NO COMPROMISE &nbsp; // &nbsp; 
+                </div>
+            </div>
+
+            <div class="w-full max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+                    <div class="md:col-span-3 text-coral">
+                        <i class="ph-fill ph-quotes text-6xl md:text-8xl"></i>
+                    </div>
+                    <blockquote class="md:col-span-9">
+                        <p class="font-display font-extrabold text-[2.5rem] md:text-[5rem] leading-[0.9] tracking-tighter uppercase text-ink">
+                            We don't do pretty.<br>
+                            We do ruthlessly<br>
+                            <span class="text-outline">effective</span> communication.
+                        </p>
+                        <div class="mt-16 flex items-center gap-6">
+                            <div class="w-16 h-[2px] bg-coral"></div>
+                            <span class="font-body font-medium text-sm tracking-widest uppercase text-ink/60">The Noise Manifesto</span>
+                        </div>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-32 px-6 md:px-12 bg-paper max-w-screen-2xl mx-auto">
+            <h2 class="font-display font-extrabold text-[4rem] md:text-[6rem] leading-none tracking-tighter text-ink uppercase mb-24">
+                Capabilities
+            </h2>
+
+            <div class="w-full border-t border-ink/20">
+                <!-- Service Item 1 -->
+                <div class="group flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-ink/20 cursor-pointer transition-colors duration-300">
+                    <div class="flex items-start md:items-center gap-8 md:gap-16">
+                        <span class="font-body font-light text-sm tracking-widest text-ink/40 group-hover:text-coral transition-colors duration-300">01</span>
+                        <h3 class="font-display font-bold text-4xl md:text-6xl tracking-tight text-ink group-hover:text-coral transition-colors duration-300">Brand Identity</h3>
+                    </div>
+                    <div class="mt-8 md:mt-0 max-w-sm ml-12 md:ml-0 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="font-body font-light text-sm leading-relaxed text-ink/80">Positioning, visual frameworks, and typographic systems that cut through market saturation.</p>
+                    </div>
+                    <div class="hidden md:block w-12 h-12 transform rotate-45 group-hover:rotate-0 text-ink/20 group-hover:text-coral transition-all duration-500">
+                        <i class="ph ph-arrow-right text-4xl"></i>
+                    </div>
+                </div>
+
+                <!-- Service Item 2 -->
+                <div class="group flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-ink/20 cursor-pointer transition-colors duration-300">
+                    <div class="flex items-start md:items-center gap-8 md:gap-16">
+                        <span class="font-body font-light text-sm tracking-widest text-ink/40 group-hover:text-coral transition-colors duration-300">02</span>
+                        <h3 class="font-display font-bold text-4xl md:text-6xl tracking-tight text-ink group-hover:text-coral transition-colors duration-300">Digital Platforms</h3>
+                    </div>
+                    <div class="mt-8 md:mt-0 max-w-sm ml-12 md:ml-0 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="font-body font-light text-sm leading-relaxed text-ink/80">Bespoke websites and applications optimized for severe performance and immersive interaction.</p>
+                    </div>
+                    <div class="hidden md:block w-12 h-12 transform rotate-45 group-hover:rotate-0 text-ink/20 group-hover:text-coral transition-all duration-500">
+                        <i class="ph ph-arrow-right text-4xl"></i>
+                    </div>
+                </div>
+
+                <!-- Service Item 3 -->
+                <div class="group flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-ink/20 cursor-pointer transition-colors duration-300">
+                    <div class="flex items-start md:items-center gap-8 md:gap-16">
+                        <span class="font-body font-light text-sm tracking-widest text-ink/40 group-hover:text-coral transition-colors duration-300">03</span>
+                        <h3 class="font-display font-bold text-4xl md:text-6xl tracking-tight text-ink group-hover:text-coral transition-colors duration-300">Motion Graphics</h3>
+                    </div>
+                    <div class="mt-8 md:mt-0 max-w-sm ml-12 md:ml-0 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="font-body font-light text-sm leading-relaxed text-ink/80">Kinetic typography, 3D explorations, and dynamic brand assets that command attention.</p>
+                    </div>
+                    <div class="hidden md:block w-12 h-12 transform rotate-45 group-hover:rotate-0 text-ink/20 group-hover:text-coral transition-all duration-500">
+                        <i class="ph ph-arrow-right text-4xl"></i>
+                    </div>
+                </div>
+
+                <!-- Service Item 4 -->
+                <div class="group flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-ink/20 cursor-pointer transition-colors duration-300">
+                    <div class="flex items-start md:items-center gap-8 md:gap-16">
+                        <span class="font-body font-light text-sm tracking-widest text-ink/40 group-hover:text-coral transition-colors duration-300">04</span>
+                        <h3 class="font-display font-bold text-4xl md:text-6xl tracking-tight text-ink group-hover:text-coral transition-colors duration-300">Spatial Design</h3>
+                    </div>
+                    <div class="mt-8 md:mt-0 max-w-sm ml-12 md:ml-0 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <p class="font-body font-light text-sm leading-relaxed text-ink/80">Physical brand environments, exhibition presence, and disruptive architectural interventions.</p>
+                    </div>
+                    <div class="hidden md:block w-12 h-12 transform rotate-45 group-hover:rotate-0 text-ink/20 group-hover:text-coral transition-all duration-500">
+                        <i class="ph ph-arrow-right text-4xl"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact" class="bg-paper border-t border-ink/10 pt-32 pb-12 px-6 md:px-12 flex flex-col justify-between min-h-[80vh]">
+        
+        <div class="mb-auto">
+            <h2 class="font-display font-extrabold text-[12vw] md:text-[14vw] leading-[0.8] tracking-tighter text-ink uppercase mb-8">
+                Let's<br>Talk.
+            </h2>
+            <a href="mailto:hello@studionoise.com" class="group inline-flex items-center gap-4 mt-8 md:mt-12">
+                <span class="font-body font-light text-2xl md:text-5xl text-ink group-hover:text-coral transition-colors duration-300 relative inline-block">
+                    hello@studionoise.com
+                    <span class="absolute -bottom-2 left-0 w-full h-[2px] bg-coral transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
+                </span>
+                <i class="ph ph-arrow-up-right text-3xl text-coral opacity-0 group-hover:opacity-100 transform -translate-x-4 translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-500 ease-out"></i>
+            </a>
+        </div>
+
+        <div class="mt-32 pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div class="flex flex-col gap-2">
+                <div class="font-display font-extrabold text-xl tracking-tight text-ink">NOISE.</div>
+                <div class="font-body font-light text-xs tracking-widest text-ink/60 uppercase">© 2024 Studio Noise. All Rights Reserved.</div>
+            </div>
+
+            <div class="flex gap-8 font-body font-medium text-sm tracking-widest uppercase text-ink">
+                <a href="#" class="hover:text-coral transition-colors duration-300">Instagram</a>
+                <a href="#" class="hover:text-coral transition-colors duration-300">Twitter</a>
+                <a href="#" class="hover:text-coral transition-colors duration-300">LinkedIn</a>
+            </div>
+
+            <div class="font-body font-light text-xs tracking-widest text-ink/40 uppercase text-right hidden md:block">
+                Based in <br>
+                London / NY
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

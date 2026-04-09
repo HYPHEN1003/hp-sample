@@ -1,0 +1,642 @@
+<!--
+  aesthetic_dna: Industrial Brutalism meets Japanese Precision. High-contrast grids with massive Noto Sans JP typography.
+  ui_paradigm: Monolithic Single-Page Corporate Portal (10 logical sections integrated into one seamless terminal flow).
+  palette_choice: Warm off-white (Base), Deep Black (Ink), Deep Orange (Accent/CTA).
+-->
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AERIS株式会社 | グローバルロジスティクス＆交通網</title>
+    
+    <!-- Fonts: Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#F5F4F0',
+                        ink: '#0A0A0A',
+                        accent: '#E85D24',
+                        surface: '#EBEAE5',
+                        borderlite: 'rgba(10, 10, 10, 0.15)'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        display: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        tighter: '-0.04em',
+                        tightest: '-0.08em',
+                        widest: '0.1em',
+                    },
+                    animation: {
+                        ticker: 'ticker 40s linear infinite',
+                        pulse_fast: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        ticker: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Architectural Styles */
+        body {
+            background-color: theme('colors.base');
+            color: theme('colors.ink');
+            font-feature-settings: "palt"; /* 日本語カーニング調整 */
+        }
+
+        ::selection {
+            background-color: theme('colors.accent');
+            color: theme('colors.base');
+        }
+
+        /* Custom Scrollbar for systemic feel */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.base');
+            border-left: 1px solid theme('colors.borderlite');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.ink');
+        }
+
+        /* Brutalist Hover Utilities */
+        .hover-lift {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px 0px theme('colors.accent');
+        }
+
+        .hover-lift-dark:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px 0px theme('colors.base');
+        }
+
+        /* Grid lines overlay */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, theme('colors.borderlite') 1px, transparent 1px),
+                linear-gradient(to bottom, theme('colors.borderlite') 1px, transparent 1px);
+        }
+        .bg-grid-pattern-dark {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(245, 244, 240, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 244, 240, 0.05) 1px, transparent 1px);
+        }
+
+        /* Outline Text */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px theme('colors.base');
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Details / Accordion transitions */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col w-full overflow-x-hidden font-sans">
+
+    <!-- 1. NAVIGATION / マクロアーキテクチャ -->
+    <nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference h-20 md:h-24 px-4 md:px-8 flex justify-between items-center text-base pointer-events-none">
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <i class="ph-fill ph-package text-3xl"></i>
+            <span class="font-display font-black text-2xl tracking-widest uppercase mt-1">AERIS</span>
+        </div>
+        
+        <div class="hidden xl:flex items-center gap-6 font-sans text-sm font-bold tracking-widest pointer-events-auto">
+            <a href="#services" class="hover:text-accent transition-colors">事業内容</a>
+            <!-- Dropdown-ish trigger logic simplified to direct anchors for SPA -->
+            <a href="#philosophy" class="hover:text-accent transition-colors">理念・挨拶</a>
+            <a href="#company" class="hover:text-accent transition-colors">会社概要</a>
+            <a href="#network" class="hover:text-accent transition-colors">事業所</a>
+            <a href="#news" class="hover:text-accent transition-colors">ニュース</a>
+            <a href="#careers" class="hover:text-accent transition-colors">採用情報</a>
+        </div>
+
+        <div class="pointer-events-auto flex gap-4">
+            <a href="#contact" class="hidden md:flex bg-base text-ink font-bold font-sans text-sm tracking-widest px-6 py-3 hover-lift mix-blend-normal items-center">
+                お問い合わせ
+            </a>
+            <!-- Mobile Menu Toggle (Visual only for single-page) -->
+            <button class="xl:hidden bg-base text-ink p-3 mix-blend-normal hover-lift">
+                <i class="ph-bold ph-list text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. トップページ / HERO SECTION -->
+    <header id="top" class="relative w-full min-h-[100svh] pt-32 pb-12 px-4 md:px-8 flex flex-col justify-between border-b border-borderlite">
+        <!-- Structural Background Lines -->
+        <div class="absolute inset-0 bg-grid-pattern opacity-[0.3] pointer-events-none -z-10"></div>
+        <div class="absolute top-0 left-1/2 w-[1px] h-full bg-borderlite -z-10 hidden md:block"></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full flex-grow relative z-10 w-full max-w-[1800px] mx-auto">
+            
+            <!-- Left: Typography -->
+            <div class="lg:col-span-8 flex flex-col justify-end pb-4 lg:pb-12">
+                <div class="inline-flex items-center gap-3 mb-6 w-max bg-surface border border-borderlite px-4 py-2">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+                    </span>
+                    <span class="font-sans text-xs font-bold tracking-widest text-ink">グローバルネットワーク稼働状況: 正常</span>
+                </div>
+                
+                <h1 class="font-display font-black text-[14vw] lg:text-[8vw] leading-[0.9] tracking-tightest text-ink m-0 break-words mt-4">
+                    確実な輸送、<br>
+                    精密な<br>
+                    <span class="text-accent underline decoration-8 underline-offset-4">ロジスティクス。</span>
+                </h1>
+                
+                <p class="font-sans text-base lg:text-xl font-medium text-ink/80 max-w-2xl mt-8 border-l-4 border-accent pl-6 leading-relaxed">
+                    圧倒的なインフラとテクノロジーで、世界のサプライチェーンを再定義する。大規模な海上輸送から、緻密なラストワンマイル配送まで。私たちは、世界を動かす質量を確実にコントロールします。
+                </p>
+            </div>
+
+            <!-- Right: Image Architecture -->
+            <div class="lg:col-span-4 relative h-[30vh] lg:h-full w-full flex items-end lg:items-center justify-end mt-8 lg:mt-0">
+                <div class="w-full h-full lg:h-[80%] bg-surface border-2 border-ink relative overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8ed7c82662?q=80&w=2800&auto=format&fit=crop" 
+                         alt="夜明けの工業港に停泊する巨大なコンテナ船" 
+                         class="w-full h-full object-cover filter grayscale-[20%] contrast-125 transition-transform duration-700 group-hover:scale-105">
+                    
+                    <div class="absolute bottom-4 right-4 lg:left-4 lg:right-auto bg-base border-2 border-ink p-4 max-w-[200px] shadow-[4px_4px_0_#E85D24]">
+                        <div class="text-[0.65rem] font-bold text-ink/60 tracking-widest mb-1">実動中アセット</div>
+                        <div class="font-sans text-sm font-bold truncate">MV-AERIS HEAVY</div>
+                        <div class="flex justify-between mt-2 text-xs font-mono border-t-2 border-ink/10 pt-2">
+                            <span>CAP: 24K TEU</span>
+                            <span class="text-accent flex items-center gap-1 font-bold"><i class="ph-bold ph-arrow-up-right"></i> 航行中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- METRICS MARQUEE -->
+    <div class="w-full bg-ink border-b border-borderlite overflow-hidden py-4 border-y border-ink flex items-center relative">
+        <div class="w-[200%] flex animate-ticker font-display font-black text-2xl lg:text-3xl text-base tracking-widest whitespace-nowrap">
+            <div class="flex items-center gap-12 px-6">
+                <span><span class="text-accent">99.8%</span> 納期順守率</span><i class="ph-bold ph-asterisk text-accent"></i>
+                <span><span class="text-accent">240万トン</span> 年間取扱量</span><i class="ph-bold ph-asterisk text-accent"></i>
+                <span><span class="text-accent">140+</span> サービス提供国</span><i class="ph-bold ph-asterisk text-accent"></i>
+                <span><span class="text-accent">1.2兆円</span> 運用資産額</span><i class="ph-bold ph-asterisk text-accent"></i>
+            </div>
+            <div class="flex items-center gap-12 px-6">
+                <span><span class="text-accent">99.8%</span> 納期順守率</span><i class="ph-bold ph-asterisk text-accent"></i>
+                <span><span class="text-accent">240万トン</span> 年間取扱量</span><i class="ph-bold ph-asterisk text-accent"></i>
+                <span><span class="text-accent">140+</span> サービス提供国</span><i class="ph-bold ph-asterisk text-accent"></i>
+                <span><span class="text-accent">1.2兆円</span> 運用資産額</span><i class="ph-bold ph-asterisk text-accent"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. ニュース / NEWS SECTION -->
+    <section id="news" class="w-full py-16 px-4 md:px-8 border-b border-borderlite bg-surface relative">
+        <div class="max-w-[1800px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between mb-8 pb-4 border-b-2 border-ink">
+                <h2 class="font-display font-black text-2xl md:text-3xl uppercase tracking-widest flex items-center gap-3">
+                    <i class="ph-bold ph-newspaper text-accent"></i> ニュースリリース
+                </h2>
+                <a href="#" class="text-sm font-bold flex items-center gap-1 hover:text-accent mt-4 md:mt-0 transition-colors">すべて見る <i class="ph-bold ph-arrow-right"></i></a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- News Item -->
+                <a href="#" class="group block border border-ink/20 bg-base p-6 hover-lift">
+                    <div class="text-xs font-bold text-accent mb-2">2024.11.01</div>
+                    <h3 class="font-bold text-sm leading-relaxed mb-4 group-hover:text-accent transition-colors">次世代型自動化物流センターの稼働を開始し、処理能力を30%向上</h3>
+                    <div class="inline-block text-[10px] bg-ink text-base px-2 py-1">企業情報</div>
+                </a>
+                <!-- News Item -->
+                <a href="#" class="group block border border-ink/20 bg-base p-6 hover-lift">
+                    <div class="text-xs font-bold text-accent mb-2">2024.10.15</div>
+                    <h3 class="font-bold text-sm leading-relaxed mb-4 group-hover:text-accent transition-colors">環境配慮型EVトラック導入計画の前倒しに関するお知らせ</h3>
+                    <div class="inline-block text-[10px] bg-ink text-base px-2 py-1">サステナビリティ</div>
+                </a>
+                <!-- News Item -->
+                <a href="#" class="group block border border-ink/20 bg-base p-6 hover-lift">
+                    <div class="text-xs font-bold text-accent mb-2">2024.09.28</div>
+                    <h3 class="font-bold text-sm leading-relaxed mb-4 group-hover:text-accent transition-colors">欧州向け海上輸送スキームの再構築・新ルート開設について</h3>
+                    <div class="inline-block text-[10px] bg-ink text-base px-2 py-1">サービス</div>
+                </a>
+                <!-- News Item -->
+                <a href="#" class="group block border border-ink/20 bg-base p-6 hover-lift">
+                    <div class="text-xs font-bold text-accent mb-2">2024.09.10</div>
+                    <h3 class="font-bold text-sm leading-relaxed mb-4 group-hover:text-accent transition-colors">「グローバル・ロジスティクス・アワード2024」優秀賞を受賞</h3>
+                    <div class="inline-block text-[10px] bg-ink text-base px-2 py-1">IR・その他</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 企業理念 / PHILOSOPHY -->
+    <section id="philosophy" class="w-full py-32 px-4 md:px-8 max-w-[1800px] mx-auto border-b border-borderlite">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5 flex flex-col justify-center relative">
+                <span class="font-display font-black text-6xl md:text-[10vw] text-borderlite absolute top-0 left-0 -translate-y-1/2 -translate-x-1/4 pointer-events-none select-none z-0">
+                    PHILOSOPHY
+                </span>
+                <div class="relative z-10 border-l-8 border-ink pl-8 py-4">
+                    <div class="text-sm font-bold tracking-widest text-accent mb-2">企業理念</div>
+                    <h2 class="font-display font-black text-4xl lg:text-5xl leading-tight mb-6">
+                        常識を超える、<br>インフラを創る。
+                    </h2>
+                    <p class="font-sans text-ink/80 leading-loose font-medium">
+                        モノが指定した時間に、指定した場所に、完全な状態で届くこと。それは偶然ではなく、緻密に計算されたインフラストラクチャーの力です。私たちは物理的な距離を技術とネットワークで超越させ、世界の経済活動を根底から支え続けます。
+                    </p>
+                </div>
+            </div>
+            <div class="md:col-span-7 mix-blend-multiply opacity-90">
+                <div class="w-full aspect-[16/9] bg-ink overflow-hidden border-2 border-ink">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1600&auto=format&fit=crop" 
+                         alt="広大なハイウェイを走るトラックの隊列と未来的な物流網" 
+                         class="w-full h-full object-cover filter contrast-125 grayscale-[30%]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 事業内容 / SERVICES BENTO -->
+    <section id="services" class="w-full py-24 px-4 md:px-8 max-w-[1800px] mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div>
+                <span class="font-sans text-sm font-bold tracking-widest text-accent uppercase flex items-center gap-2 mb-4">
+                    <i class="ph-bold ph-square"></i> Core Infrastructure
+                </span>
+                <h2 class="font-display font-black text-5xl lg:text-6xl tracking-tight leading-none">
+                    事業内容
+                </h2>
+            </div>
+            <p class="font-sans text-ink/80 max-w-md font-medium leading-relaxed">
+                単に貨物を運ぶだけではありません。強靭かつ最も効率的な「エンドツーエンド」のオペレーション・パイプラインを構築・提供します。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-0 border-t-2 border-l-2 border-ink">
+            
+            <!-- Service 1: Freight (Large) -->
+            <div class="lg:col-span-8 border-r-2 border-b-2 border-ink p-8 lg:p-12 relative group bg-surface hover:bg-base transition-colors duration-300 flex flex-col justify-between min-h-[500px]">
+                <div class="absolute top-8 right-8 text-accent opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-2 group-hover:-translate-y-2">
+                    <i class="ph-bold ph-arrow-up-right text-4xl"></i>
+                </div>
+                
+                <div>
+                    <div class="text-ink font-bold text-sm mb-4 border-2 border-ink inline-block px-3 py-1 bg-white">01</div>
+                    <div class="w-full h-64 overflow-hidden mb-8 border-2 border-ink">
+                        <img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?q=80&w=1600&auto=format&fit=crop" 
+                             alt="俯瞰で見るカラフルなコンテナ群" 
+                             class="w-full h-full object-cover filter grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105">
+                    </div>
+                    <h3 class="font-display font-black text-3xl lg:text-4xl tracking-tight mb-4 pr-12">グローバル貨物輸送</h3>
+                    <p class="font-sans mt-auto max-w-xl text-ink/80 leading-relaxed font-medium">航空、海上、鉄道の各モビリティをシームレスに統合。確実なキャパシティの確保と予測的ルーティング・アルゴリズムにより、世界規模で輸送時間を最小化します。</p>
+                </div>
+            </div>
+
+            <!-- Service 2: Warehousing (Small) -->
+            <div class="lg:col-span-4 border-r-2 border-b-2 border-ink p-8 relative group bg-base hover:bg-surface transition-colors duration-300">
+                <div class="text-ink font-bold text-sm mb-4 border-2 border-ink inline-block px-3 py-1 bg-white">02</div>
+                <div class="mb-8 w-16 h-16 bg-accent flex items-center justify-center text-base border-2 border-ink shadow-[4px_4px_0_#0A0A0A]">
+                    <i class="ph-fill ph-warehouse text-3xl"></i>
+                </div>
+                <h3 class="font-display font-black text-2xl lg:text-3xl tracking-tight mb-4">戦略的倉庫管理</h3>
+                <p class="font-sans text-ink/80 text-sm leading-relaxed font-medium">総面積120万平方メートルを超える自動化フルフィルメントセンター。リアルタイムの在庫可視化や、特殊貨物向けの温度管理ゾーンを完備。</p>
+            </div>
+
+            <!-- Service 3: Last Mile (Small) -->
+            <div class="lg:col-span-5 border-r-2 border-b-2 border-ink p-8 relative group bg-base hover:bg-surface transition-colors duration-300 flex flex-col">
+                <div class="text-ink font-bold text-sm mb-4 border-2 border-ink inline-block w-fit px-3 py-1 bg-white">03</div>
+                <h3 class="font-display font-black text-2xl lg:text-3xl tracking-tight mb-4 mt-8">ラストワンマイル配送</h3>
+                <p class="font-sans text-ink/80 text-sm mb-8 leading-relaxed font-medium">独自のAIルーティングよって最適化された地域密着型配送網。最初の5,000キロと同じ精度で、最後の数十キロを顧客の手元まで確実にコントロールします。</p>
+                <div class="w-full h-32 bg-ink overflow-hidden border-2 border-ink mt-auto">
+                    <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=800&auto=format&fit=crop" alt="走行中の配送バン" class="w-full h-full object-cover opacity-70">
+                </div>
+            </div>
+
+            <!-- Service 4: Supply Chain (Large) -->
+            <div class="lg:col-span-7 border-r-2 border-b-2 border-ink p-8 lg:p-12 relative group bg-accent text-base hover:bg-ink transition-colors duration-500">
+                <div class="text-base font-bold text-sm mb-4 border-2 border-base inline-block px-3 py-1">04</div>
+                <h3 class="font-display font-black text-4xl lg:text-5xl tracking-tight mb-6 text-base mt-2">
+                    サプライチェーン<br>コンサルティング
+                </h3>
+                <p class="font-sans text-base/90 mb-12 max-w-md font-medium leading-relaxed">
+                    断片化されたシステムを統合し、強靭でショックに強いネットワークへと再構築します。ボトルネックを事前に特定し、物流網全体の効率を根本から改善します。
+                </p>
+                <button class="flex items-center gap-3 font-sans font-bold tracking-widest text-sm border-b-2 border-base pb-1 hover:pr-4 transition-all">
+                    詳細を見る <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. 事業所紹介 / NETWORK & LOCATIONS -->
+    <section id="network" class="w-full bg-ink text-base py-32 relative overflow-hidden z-0">
+        <div class="absolute inset-0 bg-grid-pattern-dark opacity-40 -z-10"></div>
+        
+        <!-- Glowing Nodes -->
+        <div class="absolute top-[20%] left-[30%] w-2 h-2 bg-accent rounded-full shadow-[0_0_15px_5px_rgba(232,93,36,0.5)]"></div>
+        <div class="absolute top-[45%] left-[65%] w-3 h-3 bg-accent rounded-full shadow-[0_0_20px_8px_rgba(232,93,36,0.6)] animate-pulse"></div>
+        <div class="absolute top-[70%] left-[80%] w-2 h-2 bg-accent rounded-full shadow-[0_0_15px_5px_rgba(232,93,36,0.5)]"></div>
+        
+        <div class="max-w-[1800px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+            
+            <div class="lg:col-span-5 flex flex-col justify-center">
+                <span class="font-sans text-xs font-bold tracking-widest text-accent mb-4 block">
+                    [ 拠点展開 ]
+                </span>
+                <h2 class="font-display font-black text-5xl lg:text-6xl tracking-tight leading-none mb-8 text-outline">
+                    無所不在の<br>ネットワーク。
+                </h2>
+                <h2 class="font-display font-black text-5xl lg:text-6xl tracking-tight leading-none mb-8 text-base absolute top-0 left-0 pointer-events-none mt-[84px] md:mt-[0px] lg:mt-[0px]" style="clip-path: inset(50% 0 0 0);">
+                    無所不在の<br>ネットワーク。
+                </h2>
+                
+                <p class="font-sans text-base/70 max-w-md mb-12 leading-relaxed">
+                    デジタルツインによって要塞化された物理的ネットワーク。独自のコマンドセンターが港湾の混雑状況、気象異常、通関手続きをグローバルで監視し、ミリ秒単位でアセットを再ルーティングします。
+                </p>
+
+                <!-- Data Table for Locations -->
+                <div class="border border-base/30 w-full max-w-md bg-ink/80 backdrop-blur">
+                    <div class="bg-base/10 px-4 py-2 border-b border-base/30 text-xs font-bold tracking-widest text-accent">事業所 / 主要ハブ</div>
+                    <div class="flex justify-between border-b border-base/20 p-4 items-center hover:bg-base/5 transition-colors">
+                        <div>
+                            <div class="font-bold text-sm">東京本社 (Global HQ)</div>
+                            <div class="text-[10px] text-base/50 mt-1">東京都千代田区丸の内X-X-X</div>
+                        </div>
+                        <div class="text-green-500 text-xs flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> 稼働中</div>
+                    </div>
+                    <div class="flex justify-between border-b border-base/20 p-4 items-center hover:bg-base/5 transition-colors">
+                        <div>
+                            <div class="font-bold text-sm">シンガポール APACハブ</div>
+                            <div class="text-[10px] text-base/50 mt-1">Changi Logistics Centre</div>
+                        </div>
+                        <div class="text-green-500 text-xs flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> 稼働中</div>
+                    </div>
+                    <div class="flex justify-between p-4 items-center hover:bg-base/5 transition-colors">
+                        <div>
+                            <div class="font-bold text-sm">ロッテルダム EMEAルート</div>
+                            <div class="text-[10px] text-base/50 mt-1">Port of Rotterdam Zone B</div>
+                        </div>
+                        <div class="text-accent text-xs flex items-center gap-1"><i class="ph-bold ph-warning"></i> 荷量警戒</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Visual -->
+            <div class="lg:col-span-7 relative h-[50vh] lg:h-auto border border-base/30 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1600&auto=format&fit=crop" 
+                     alt="夜の都市のネットワークを示す衛星写真" 
+                     class="w-full h-full object-cover opacity-60 mix-blend-screen group-hover:scale-105 transition-transform duration-1000">
+                
+                <div class="absolute top-4 right-4 flex gap-2">
+                    <div class="bg-base text-ink font-bold text-[10px] px-3 py-1 flex items-center gap-2"><span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span> LIVE TRACKING</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. 代表挨拶 / MESSAGE & 5. 会社概要 / COMPANY INFO -->
+    <section class="max-w-[1800px] mx-auto w-full px-4 md:px-8 py-24">
+        
+        <!-- 代表挨拶 -->
+        <div id="message" class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-32 border-b-2 border-ink pb-24">
+            <div class="order-2 lg:order-1 relative">
+                <div class="w-full h-full min-h-[400px] bg-surface relative z-10 border-2 border-ink">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1200&auto=format&fit=crop" alt="代表取締役社長" class="w-full h-full object-cover filter grayscale contrast-125">
+                </div>
+                <!-- Vibe Block -->
+                <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-accent border-2 border-ink z-0 hidden lg:block"></div>
+            </div>
+            
+            <div class="order-1 lg:order-2 flex flex-col justify-center">
+                <div class="text-sm font-bold tracking-widest text-accent mb-2">Message</div>
+                <h2 class="font-display font-black text-4xl mb-8">代表挨拶</h2>
+                
+                <h3 class="font-bold text-xl mb-6 leading-relaxed">
+                    「停滞は最大のリスクである。<br>流れ続けることこそが、私たちの存在意義だ。」
+                </h3>
+                <p class="font-sans text-ink/80 leading-loose mb-8 font-medium">
+                    現代のサプライチェーンはかつてない複雑さと脆弱性を抱えています。一つの港での遅れが、地球の裏側の生産ラインを停止させる時代。私たちAERISが提供するのは、単なる「運送」ではありません。<br><br>
+                    それは「確実な未来」という情報の提供であり、強靭なインフラという力です。創業以来私たちが追い求めているのは、物理法則の制約の中で、いかにして無駄を削ぎ落とし、顧客に究極の安心をもたらすか。テクノロジーと現場の泥臭い努力を融合させ、私たちは今日も止まることなく世界を最適化し続けます。
+                </p>
+                <div>
+                    <div class="font-display font-black text-2xl tracking-widest">K. AZUMA</div>
+                    <div class="text-sm font-bold text-ink/50 mt-1">代表取締役社長 最高経営責任者 東 健一郎</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 会社概要 -->
+        <div id="company" class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-4">
+                <div class="text-sm font-bold tracking-widest text-accent mb-2">Company Profile</div>
+                <h2 class="font-display font-black text-4xl mb-6">会社概要</h2>
+                <p class="text-ink/70 font-medium leading-relaxed text-sm">
+                    私たちは世界規模の物流網を有するグローバル・ロジスティクス企業です。最先端のAIとフィジカルなインフラを融合し、顧客のビジネスを加速させます。
+                </p>
+            </div>
+            <div class="lg:col-span-8">
+                <div class="border-t-2 border-ink w-full">
+                    <div class="flex flex-col sm:flex-row border-b border-ink/20 py-4 hover:bg-surface transition-colors px-2">
+                        <div class="w-48 font-bold text-sm shrink-0 mb-1 sm:mb-0">社名</div>
+                        <div class="font-medium text-sm text-ink/80">AERIS株式会社 (AERIS Inc.)</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row border-b border-ink/20 py-4 hover:bg-surface transition-colors px-2">
+                        <div class="w-48 font-bold text-sm shrink-0 mb-1 sm:mb-0">設立</div>
+                        <div class="font-medium text-sm text-ink/80">2005年 4月</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row border-b border-ink/20 py-4 hover:bg-surface transition-colors px-2">
+                        <div class="w-48 font-bold text-sm shrink-0 mb-1 sm:mb-0">資本金</div>
+                        <div class="font-medium text-sm text-ink/80">120億 5,000万円</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row border-b border-ink/20 py-4 hover:bg-surface transition-colors px-2">
+                        <div class="w-48 font-bold text-sm shrink-0 mb-1 sm:mb-0">従業員数</div>
+                        <div class="font-medium text-sm text-ink/80">12,450名（連結・2023年時点）</div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row border-b border-ink/20 py-4 hover:bg-surface transition-colors px-2">
+                        <div class="w-48 font-bold text-sm shrink-0 mb-1 sm:mb-0">主要事業</div>
+                        <div class="font-medium text-sm text-ink/80 leading-relaxed">
+                            国際貨物輸送事業（海運・空運）<br>
+                            ロジスティクス事業（3PL、倉庫管理）<br>
+                            サプライチェーンコンサルティング事業
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 7. 採用情報 / CAREERS -->
+    <section id="careers" class="w-full bg-surface border-y border-ink py-24 mt-12 relative overflow-hidden">
+        <!-- Giant Background Text -->
+        <div class="absolute -top-12 right-0 w-full overflow-hidden pointer-events-none opacity-5 flex justify-end">
+             <h2 class="font-display font-black text-[20vw] leading-none whitespace-nowrap m-0 text-ink">RECRUIT</h2>
+        </div>
+        
+        <div class="max-w-[1800px] mx-auto px-4 md:px-8 relative z-10 text-center">
+            <h2 class="font-display font-black text-5xl md:text-7xl mb-6 tracking-tight">共に、世界を動かそう。</h2>
+            <p class="font-sans font-medium text-ink/80 max-w-2xl mx-auto mb-12">
+                AERISでは、旧態依然とした業界の常識を打ち破る「インフラアーキテクト」を求めています。大規模なシステム開発者から、現場の最前線で指揮を執るロジスティクス専門家まで。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <!-- Button 1 -->
+                <a href="#" class="group relative inline-flex items-center justify-center bg-ink text-base font-bold text-sm px-8 py-5 border-2 border-ink hover-lift-dark transition-all min-w-[240px]">
+                    <span class="mr-3">新卒採用エントリー</span>
+                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <!-- Button 2 -->
+                <a href="#" class="group relative inline-flex items-center justify-center bg-base text-ink font-bold text-sm px-8 py-5 border-2 border-ink shadow-[4px_4px_0_#0A0A0A] hover-lift transition-all min-w-[240px]">
+                    <span class="mr-3">キャリア採用 / 募集職種</span>
+                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. お問い合わせ / CONTACT & 10. 個人情報保護方針 / PRIVACY -->
+    <footer id="contact" class="w-full bg-accent text-ink relative overflow-hidden border-t border-borderlite">
+        
+        <div class="max-w-[1800px] mx-auto px-4 md:px-8 pt-24 pb-12 relative z-10 grid grid-cols-1 md:grid-cols-12 gap-16 lg:gap-8 border-b-2 border-ink/20">
+            
+            <!-- CONTACT FORM (9) -->
+            <div class="md:col-span-6 lg:col-span-5">
+                <h2 class="font-display font-black text-5xl lg:text-5xl tracking-tight leading-[1] mb-6">
+                    お問い合わせ
+                </h2>
+                <p class="font-sans text-sm font-medium mb-8 text-ink/90">
+                    新規の貨物輸送、ロジスティクス改善のご相談、その他各種お問い合わせはこちらのフォームより承ります。<br>※営業を目的としたお問い合わせはご遠慮ください。
+                </p>
+                
+                <form class="flex flex-col gap-4 font-sans max-w-lg">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-bold uppercase tracking-widest text-ink">お問い合わせ種別</label>
+                        <select class="bg-base border-2 border-ink py-3 px-4 font-medium text-sm outline-none focus:ring-2 focus:ring-ink focus:border-transparent rounded-none appearance-none cursor-pointer">
+                            <option>ロジスティクス構築・最適化について</option>
+                            <option>国際貨物輸送のお見積もり</option>
+                            <option>取材・広報に関するお問い合わせ</option>
+                            <option>その他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xs font-bold uppercase tracking-widest text-ink">貴社名</label>
+                            <input type="text" class="bg-base border-2 border-ink py-3 px-4 outline-none focus:bg-white transition-colors">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xs font-bold uppercase tracking-widest text-ink">ご担当者名</label>
+                            <input type="text" class="bg-base border-2 border-ink py-3 px-4 outline-none focus:bg-white transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-bold uppercase tracking-widest text-ink">メールアドレス</label>
+                        <input type="email" class="bg-base border-2 border-ink py-3 px-4 outline-none focus:bg-white transition-colors">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-bold uppercase tracking-widest text-ink">お問い合わせ内容</label>
+                        <textarea rows="4" class="bg-base border-2 border-ink py-3 px-4 outline-none focus:bg-white transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Toggle for Privacy Policy text -->
+                    <div class="text-xs font-bold my-2 text-ink">
+                        個人情報の取扱については以下をご確認ください。
+                    </div>
+
+                    <button type="button" class="bg-ink text-base font-sans font-bold tracking-widest px-8 py-4 w-full shadow-[4px_4px_0_#F5F4F0] hover-lift-dark transition-all">
+                        送信する
+                    </button>
+                </form>
+            </div>
+
+            <!-- PRIVACY POLICY (10) & FOOTER NAV -->
+            <div class="md:col-span-6 lg:col-span-6 lg:col-start-7 flex flex-col justify-between pt-2 md:pt-0">
+                
+                <!-- Privacy Policy Details Accordion Integration -->
+                <div id="privacy" class="mb-12 bg-base border-2 border-ink p-6 lg:p-8">
+                    <h3 class="font-display font-black text-2xl mb-4 border-b-2 border-ink pb-2">個人情報保護方針</h3>
+                    <div class="font-sans text-xs font-medium text-ink/80 leading-relaxed max-h-[300px] overflow-y-auto pr-4 border-2 border-transparent hover:border-ink/10 transition-colors p-2">
+                        <p class="mb-4">
+                            AERIS株式会社（以下「当社」）は、以下のとおり個人情報保護方針を定め、個人情報保護の仕組みを構築し、全従業員に個人情報保護の重要性の認識と取組みを徹底させることにより、個人情報の保護を推進致します。
+                        </p>
+                        <p class="font-bold text-ink mb-1">1. 個人情報の管理</p>
+                        <p class="mb-4">当社は、お客さまの個人情報を正確かつ最新の状態に保ち、個人情報への不正アクセス・紛失・破損・改ざん・漏洩などを防止するため、セキュリティシステムの維持・管理体制の整備・社員教育の徹底等の必要な措置を講じ、厳重な管理を行ないます。</p>
+                        
+                        <p class="font-bold text-ink mb-1">2. 個人情報の利用目的</p>
+                        <p class="mb-4">お客さまからお預かりした個人情報は、当社からのご連絡や業務のご案内やご質問に対する回答として、電子メールや資料のご送付に利用いたします。</p>
+                        
+                        <p class="font-bold text-ink mb-1">3. 個人情報の第三者への開示・提供の禁止</p>
+                        <p class="mb-4">当社は、お客さまよりお預かりした個人情報を適切に管理し、法令に基づき開示することが必要である場合を除き、個人情報を第三者に開示いたしません。</p>
+                        <p class="text-[10px] text-ink/50 mt-4 border-t border-ink/20 pt-2">最終改定日: 2024年4月1日</p>
+                    </div>
+                </div>
+
+                <!-- Footer Nav Links -->
+                <div class="grid grid-cols-2 gap-8 font-sans font-medium text-sm bg-ink text-base p-8 border-2 border-ink">
+                    <div class="flex flex-col gap-4">
+                        <span class="font-bold tracking-widest text-[10px] text-accent uppercase mb-1">Navigation</span>
+                        <a href="#top" class="hover:text-accent transition-colors">トップページ</a>
+                        <a href="#services" class="hover:text-accent transition-colors">事業内容</a>
+                        <a href="#philosophy" class="hover:text-accent transition-colors">企業理念</a>
+                        <a href="#message" class="hover:text-accent transition-colors">代表挨拶</a>
+                        <a href="#company" class="hover:text-accent transition-colors">会社概要</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <span class="font-bold tracking-widest text-[10px] text-accent uppercase mb-1">Information</span>
+                        <a href="#network" class="hover:text-accent transition-colors">事業所紹介</a>
+                        <a href="#news" class="hover:text-accent transition-colors">ニュース</a>
+                        <a href="#careers" class="hover:text-accent transition-colors">採用情報</a>
+                        <a href="#contact" class="hover:text-accent transition-colors">お問い合わせ</a>
+                        <a href="#privacy" class="hover:text-accent transition-colors">個人情報保護方針</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[1800px] mx-auto px-4 md:px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-sans font-bold tracking-widest text-ink/80 relative z-10">
+            <div>&copy; 2024 AERIS Inc. All Rights Reserved.</div>
+            <div class="flex gap-4">
+                <a href="#top" class="hover:opacity-60 flex items-center gap-1">Topへ戻る <i class="ph-bold ph-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

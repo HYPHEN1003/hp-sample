@@ -1,0 +1,545 @@
+<!-- 
+aesthetic_dna: Prestigious Corporate, Timeless Elegance, Asymmetric Typographic Hierarchy
+ui_paradigm: Narrative Landing Page with Sticky Asynchronous Scrolling Sections
+palette: Navy (#1B365D), Gold (#C4A265), Alabaster (#FAF9F6), Crisp White (#FFFFFF)
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kensington & Vance | Elite Financial Advisory</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1B365D',
+                        gold: '#C4A265',
+                        alabaster: '#FAF9F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'linen-texture': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.03%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Micro-interactions */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        /* Elegant Form Inputs */
+        .input-minimal {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 0;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .input-minimal:focus {
+            outline: none;
+            border-bottom-color: #C4A265;
+        }
+
+        .input-minimal::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+        }
+
+        /* Image reveal animation on scroll (simulated with hover for stateless HTML) */
+        .image-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .image-wrapper img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .group:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Bespoke Button Focus */
+        .btn-gold-hover {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gold-hover::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: #C4A265;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+        .btn-gold-hover:hover::before {
+            left: 0;
+        }
+        .btn-gold-hover:hover {
+            color: white !important;
+            border-color: #C4A265 !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B365D;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-alabaster text-navy font-sans relative selection:bg-gold selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-navy/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <i class="ph-light ph-scales text-2xl text-gold"></i>
+                <span class="font-serif text-xl tracking-wide font-semibold text-navy uppercase">Kensington <span class="font-light italic text-gold">&</span> Vance</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-8 items-center text-sm tracking-widest uppercase text-navy/70">
+                <a href="#expertise" class="hover:text-gold transition-colors duration-300 relative group py-2">
+                    Expertise
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#leadership" class="hover:text-gold transition-colors duration-300 relative group py-2">
+                    Leadership
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#insights" class="hover:text-gold transition-colors duration-300 relative group py-2">
+                    Insights
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- CTA -->
+            <a href="#contact" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-navy text-navy text-xs tracking-widest uppercase btn-gold-hover bg-transparent z-10 transition-colors duration-300">
+                Client Portal
+            </a>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-navy text-2xl">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center pt-24 pb-12 overflow-hidden bg-linen-texture bg-repeat">
+        <!-- Structural Graphic Element -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-white/50 skew-x-[-15deg] -mr-32 border-l border-gold/20 hidden lg:block pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div class="lg:col-span-7 flex flex-col gap-8">
+                <div class="flex items-center gap-4">
+                    <span class="w-12 h-px bg-gold"></span>
+                    <span class="uppercase tracking-[0.2em] text-xs font-semibold text-navy/60">Established 1984</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-7xl leading-[1.1] text-navy text-balance">
+                    Navigating Complexity. <br>
+                    <span class="italic font-light text-navy/80">Preserving Legacy.</span>
+                </h1>
+                
+                <p class="font-sans text-lg md:text-xl text-navy/70 max-w-xl leading-relaxed font-light">
+                    Bespoke strategic advisory and wealth preservation for institutions, family offices, and ultra-high-net-worth individuals worldwide.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 pt-4">
+                    <a href="#expertise" class="inline-flex items-center justify-center px-8 py-4 bg-navy text-white text-sm tracking-widest uppercase hover:bg-gold transition-colors duration-500">
+                        Explore Our Disciplines
+                    </a>
+                    <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 text-navy text-sm tracking-widest uppercase group relative">
+                        <span class="relative z-10">Speak with a Partner</span>
+                        <i class="ph-light ph-arrow-right text-gold text-lg transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Abstract Image / Structural Tension -->
+            <div class="lg:col-span-5 relative hidden md:block">
+                <div class="relative z-10 image-wrapper shadow-2xl p-2 bg-white">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Elegant architectural interior representing corporate stability" class="w-full h-[600px] object-cover filter contrast-125 saturate-50">
+                    
+                    <!-- Floating Data Card -->
+                    <div class="absolute -bottom-8 -left-8 bg-navy p-6 shadow-xl border-t-2 border-gold max-w-[240px]">
+                        <p class="font-sans text-white/70 text-xs uppercase tracking-widest mb-2">Assets Under Advisement</p>
+                        <p class="font-serif text-3xl text-white italic">$42.8B<span class="text-gold not-italic">+</span></p>
+                    </div>
+                </div>
+                <!-- Decorative Frame -->
+                <div class="absolute -top-6 -right-6 w-full h-full border border-navy/10 z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client / Trust Section -->
+    <section class="border-y border-navy/10 bg-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-xs uppercase tracking-widest text-navy/50 mb-8">Trusted by industry leaders globally</p>
+            <div class="flex flex-wrap justify-center lg:justify-between items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Logos simulated with typography/icons for clean aesthetic -->
+                <div class="font-serif text-xl font-bold tracking-tighter">AETHELSTAN</div>
+                <div class="font-sans text-lg tracking-widest uppercase font-light">Meridian Group</div>
+                <div class="font-serif text-2xl italic">Vanguardia</div>
+                <div class="flex items-center gap-2"><i class="ph-fill ph-globe-hemisphere-west text-2xl"></i><span class="font-bold tracking-widest">ATLAS</span></div>
+                <div class="font-serif text-xl border border-current px-3 py-1">OAK & IRON</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Asymmetric Layout) -->
+    <section id="expertise" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-16 relative">
+                
+                <!-- Sticky Left Column -->
+                <div class="lg:col-span-4 lg:sticky lg:top-32 self-start">
+                    <h2 class="font-serif text-4xl text-navy mb-6">Strategic Imperatives</h2>
+                    <p class="text-navy/70 leading-relaxed font-light mb-8">
+                        We do not offer off-the-shelf solutions. Every engagement is meticulously engineered to address the specific structural, financial, and regulatory nuances of our clients' portfolios.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-navy group font-medium">
+                        Download Full Overview
+                        <i class="ph-light ph-download-simple text-gold group-hover:-translate-y-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Scrolling Right Column -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    
+                    <!-- Card 1 -->
+                    <div class="group bg-white p-10 border border-navy/5 hover:border-gold/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row gap-8 relative overflow-hidden">
+                        <!-- Subtle hover background effect -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                        
+                        <div class="shrink-0 pt-1">
+                            <i class="ph-light ph-chart-line-up text-4xl text-navy"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl text-navy mb-3 group-hover:text-gold transition-colors">Corporate Restructuring</h3>
+                            <p class="text-navy/70 leading-relaxed font-light mb-6 text-sm">
+                                Optimizing organizational architecture to enhance operational efficiency, mitigate tax liabilities, and position entities for scalable long-term growth or lucrative exit events.
+                            </p>
+                            <ul class="space-y-2 text-sm text-navy/80 font-medium">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-circle text-gold text-[6px]"></i> Mergers & Acquisitions Advisory</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-circle text-gold text-[6px]"></i> Debt Syndication</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group bg-white p-10 border border-navy/5 hover:border-gold/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row gap-8 relative overflow-hidden mt-0 md:mt-8">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                        
+                        <div class="shrink-0 pt-1">
+                            <i class="ph-light ph-bank text-4xl text-navy"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl text-navy mb-3 group-hover:text-gold transition-colors">Private Wealth Architecture</h3>
+                            <p class="text-navy/70 leading-relaxed font-light mb-6 text-sm">
+                                Comprehensive asset protection and generation-spanning wealth transfer strategies utilizing trusts, holding companies, and sophisticated jurisdictional planning.
+                            </p>
+                            <ul class="space-y-2 text-sm text-navy/80 font-medium">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-circle text-gold text-[6px]"></i> Multi-Family Office Solutions</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-circle text-gold text-[6px]"></i> Philanthropic Structuring</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-white p-10 border border-navy/5 hover:border-gold/50 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row gap-8 relative overflow-hidden mt-0 md:mt-8">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                        
+                        <div class="shrink-0 pt-1">
+                            <i class="ph-light ph-shield-check text-4xl text-navy"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl text-navy mb-3 group-hover:text-gold transition-colors">Risk & Regulatory Compliance</h3>
+                            <p class="text-navy/70 leading-relaxed font-light mb-6 text-sm">
+                                Navigating complex multi-jurisdictional regulatory frameworks to ensure robust compliance while maintaining structural agility and minimizing exposure.
+                            </p>
+                            <ul class="space-y-2 text-sm text-navy/80 font-medium">
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-circle text-gold text-[6px]"></i> ESG Integration Audits</li>
+                                <li class="flex items-center gap-2"><i class="ph-fill ph-circle text-gold text-[6px]"></i> Cross-Border Tax Strategies</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Dive Quote / Parallax feel -->
+    <section class="bg-navy py-24 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_0%,_transparent_100%)] mix-blend-overlay"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <i class="ph-fill ph-quotes text-gold/30 text-6xl mb-6 inline-block"></i>
+            <h3 class="font-serif text-3xl md:text-5xl text-white leading-tight mb-8">
+                "In an era of unprecedented volatility, establishing institutional resilience is not a luxury—it is the foundational requirement for legacy."
+            </h3>
+            <p class="uppercase tracking-widest text-gold text-sm font-medium">— Jonathan Vance, Senior Managing Partner</p>
+        </div>
+    </section>
+
+    <!-- Leadership Section (Tight Grid) -->
+    <section id="leadership" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="font-serif text-4xl text-navy mb-4">Principal Partners</h2>
+                    <p class="text-navy/70 max-w-xl font-light">Decades of cumulative experience from top-tier investment banks, global consulting firms, and specialized legal practices.</p>
+                </div>
+                <a href="#" class="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-navy border-b border-navy pb-1 hover:text-gold hover:border-gold transition-all">
+                    View Full Directory
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-navy/10 pt-10 gap-x-8 gap-y-12">
+                
+                <!-- Person 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-alabaster">
+                        <!-- Black & White elegant portraits -->
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Jonathan Vance" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-end gap-3">
+                            <i class="ph-fill ph-linkedin-logo text-white hover:text-gold transition-colors"></i>
+                            <i class="ph-fill ph-envelope-simple text-white hover:text-gold transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <h4 class="font-serif text-xl text-navy mb-1 group-hover:text-gold transition-colors">Jonathan Vance</h4>
+                        <p class="text-xs uppercase tracking-widest text-navy/50 mb-3">Senior Managing Partner</p>
+                        <p class="text-sm text-navy/70 font-light leading-relaxed">Former Global Head of M&A at Sterling Bank. 30+ years structuring complex multinational transactions.</p>
+                    </div>
+                </div>
+
+                <!-- Person 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-alabaster">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Eleanor Kensington" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-end gap-3">
+                            <i class="ph-fill ph-linkedin-logo text-white hover:text-gold transition-colors"></i>
+                            <i class="ph-fill ph-envelope-simple text-white hover:text-gold transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <h4 class="font-serif text-xl text-navy mb-1 group-hover:text-gold transition-colors">Eleanor Kensington</h4>
+                        <p class="text-xs uppercase tracking-widest text-navy/50 mb-3">Head of Private Wealth</p>
+                        <p class="text-sm text-navy/70 font-light leading-relaxed">Pioneer in intergenerational asset transfer and multi-family office architecture.</p>
+                    </div>
+                </div>
+
+                <!-- Person 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-alabaster">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Marcus Chen" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-end gap-3">
+                            <i class="ph-fill ph-linkedin-logo text-white hover:text-gold transition-colors"></i>
+                            <i class="ph-fill ph-envelope-simple text-white hover:text-gold transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <h4 class="font-serif text-xl text-navy mb-1 group-hover:text-gold transition-colors">Marcus Chen</h4>
+                        <p class="text-xs uppercase tracking-widest text-navy/50 mb-3">Director, Regulatory Risk</p>
+                        <p class="text-sm text-navy/70 font-light leading-relaxed">Specialist in cross-border tax compliance and emerging market regulatory frameworks.</p>
+                    </div>
+                </div>
+
+                <!-- Person 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-alabaster">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Sophia Al-Fayed" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 object-top">
+                        <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-navy/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-end gap-3">
+                            <i class="ph-fill ph-linkedin-logo text-white hover:text-gold transition-colors"></i>
+                            <i class="ph-fill ph-envelope-simple text-white hover:text-gold transition-colors"></i>
+                        </div>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <h4 class="font-serif text-xl text-navy mb-1 group-hover:text-gold transition-colors">Sophia Al-Fayed</h4>
+                        <p class="text-xs uppercase tracking-widest text-navy/50 mb-3">Principal, Corporate ESG</p>
+                        <p class="text-sm text-navy/70 font-light leading-relaxed">Leads our sustainable restructuring practice, aligning institutional growth with governance mandates.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section (Split dark/light) -->
+    <section id="contact" class="flex flex-col lg:flex-row min-h-[70vh]">
+        
+        <!-- Left Side: Dark Info -->
+        <div class="lg:w-1/2 bg-navy p-12 md:p-24 flex items-center relative overflow-hidden">
+            <!-- Subtle background pattern -->
+            <div class="absolute -right-24 -bottom-24 text-white/5 pointer-events-none">
+                <i class="ph-fill ph-scales text-[400px]"></i>
+            </div>
+            
+            <div class="relative z-10 w-full max-w-md mx-auto lg:ml-auto lg:mr-12">
+                <div class="w-12 h-px bg-gold mb-8"></div>
+                <h2 class="font-serif text-4xl md:text-5xl text-white mb-6">Initiate a Conversation.</h2>
+                <p class="text-white/60 font-light mb-12">To ensure the highest standard of service, we maintain strict limits on active engagements. Please provide context regarding your structural or advisory needs.</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <p class="uppercase tracking-widest text-xs text-gold mb-1">Global Headquarters</p>
+                        <p class="text-white font-serif text-lg">1 Vanderbilt Avenue, Floor 72<br>New York, NY 10017</p>
+                    </div>
+                    <div>
+                        <p class="uppercase tracking-widest text-xs text-gold mb-1">Direct Line</p>
+                        <p class="text-white font-serif text-lg hover:text-gold transition-colors cursor-pointer">+1 (212) 555-0198</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Clean Form -->
+        <div class="lg:w-1/2 bg-alabaster p-12 md:p-24 flex items-center">
+            <div class="w-full max-w-md mx-auto lg:mr-auto lg:ml-12">
+                <form class="space-y-8">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-navy/50 mb-2">First Name</label>
+                            <input type="text" class="w-full bg-transparent border-b border-navy/20 py-2 text-navy focus:outline-none focus:border-gold transition-colors" placeholder="e.g. James">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-navy/50 mb-2">Last Name</label>
+                            <input type="text" class="w-full bg-transparent border-b border-navy/20 py-2 text-navy focus:outline-none focus:border-gold transition-colors" placeholder="e.g. Harrison">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-navy/50 mb-2">Corporate Entity / Family Office</label>
+                        <input type="text" class="w-full bg-transparent border-b border-navy/20 py-2 text-navy focus:outline-none focus:border-gold transition-colors" placeholder="Organization name">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-navy/50 mb-2">Email Address</label>
+                        <input type="email" class="w-full bg-transparent border-b border-navy/20 py-2 text-navy focus:outline-none focus:border-gold transition-colors" placeholder="secure@organization.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-navy/50 mb-2">Nature of Inquiry</label>
+                        <select class="w-full bg-transparent border-b border-navy/20 py-2 text-navy focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer">
+                            <option>Corporate Restructuring</option>
+                            <option>Private Wealth Architecture</option>
+                            <option>M&A Advisory</option>
+                            <option>Regulatory Compliance</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="w-full py-4 bg-navy text-white text-xs tracking-widest uppercase hover:bg-gold transition-colors duration-500 mt-4 flex justify-between items-center px-6 group">
+                        Submit Disclosure
+                        <i class="ph-light ph-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                    
+                    <p class="text-[10px] text-navy/40 text-center uppercase tracking-wider mt-4">
+                        All communications are subject to strict NDA protocols.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Branding -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="ph-fill ph-scales text-2xl text-gold"></i>
+                        <span class="font-serif text-xl tracking-wide text-white uppercase">Kensington <span class="italic text-gold">&</span> Vance</span>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h5 class="text-gold text-xs uppercase tracking-widest mb-6 border-b border-white/10 pb-2 inline-block">Firm</h5>
+                    <ul class="space-y-3 text-sm text-white/60 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Our History</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Leadership</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Global Offices</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h5 class="text-gold text-xs uppercase tracking-widest mb-6 border-b border-white/10 pb-2 inline-block">Insights</h5>
+                    <ul class="space-y-3 text-sm text-white/60 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Market Perspectives</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Whitepapers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Quarterly Review</a></li>
+                    </ul>
+                </div>
+
+                <!-- Compliance -->
+                <div>
+                    <h5 class="text-gold text-xs uppercase tracking-widest mb-6 border-b border-white/10 pb-2 inline-block">Legal</h5>
+                    <ul class="space-y-3 text-sm text-white/60 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Regulatory Disclosures</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Business Continuity</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/30 tracking-widest uppercase">
+                <p>&copy; 2024 Kensington & Vance Advisory Group. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-gold transition-colors"><i class="ph-fill ph-linkedin-logo text-lg"></i></a>
+                    <a href="#" class="hover:text-gold transition-colors"><i class="ph-fill ph-twitter-logo text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
